@@ -1,0 +1,596 @@
+<!-- registration.ejs -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration - Education Management System</title>
+    <link rel="icon" type="image/png" href="/images/logo/chatlogo1.jpg">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .register-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .brand-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .learnroom-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            margin-right: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-name {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin: 0;
+        }
+
+        .green-text {
+            color: #48bb78;
+        }
+
+        .register-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .register-subtitle {
+            color: #718096;
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            padding-left: 50px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            background: #fff;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-control:valid {
+            border-color: #48bb78;
+        }
+
+        .form-label {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-control:focus + .form-label,
+        .form-control:not(:placeholder-shown) + .form-label {
+            top: -10px;
+            left: 15px;
+            font-size: 12px;
+            color: #667eea;
+            background: white;
+            padding: 0 8px;
+            font-weight: 500;
+        }
+
+        .form-control:valid + .form-label {
+            color: #48bb78;
+        }
+
+        .role-selection {
+            margin-bottom: 25px;
+        }
+
+        .role-selection label {
+            display: block;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 16px;
+        }
+
+        .role-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+        }
+
+        .role-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .role-card:hover {
+            border-color: #667eea;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.15);
+        }
+
+        .role-card.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .role-card i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .role-card .role-title {
+            font-weight: 600;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .role-card input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .register-btn:active {
+            transform: translateY(0);
+        }
+
+        .register-btn:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .login-link {
+            text-align: center;
+        }
+
+        .login-link p {
+            color: #4a5568;
+            margin-bottom: 0;
+        }
+
+        .login-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .login-link a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: #e53e3e;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .success-message {
+            color: #38a169;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+            font-weight: 500;
+        }
+
+        /* Animation for sliding in alerts */
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .register-container {
+                padding: 30px 25px;
+                margin: 10px;
+            }
+
+            .project-name {
+                font-size: 1.8rem;
+            }
+
+            .role-cards {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .role-card {
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .register-container {
+                padding: 25px 20px;
+            }
+
+            .learnroom-logo {
+                width: 45px;
+                height: 45px;
+            }
+
+            .project-name {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* Enhanced focus states */
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        /* Loading button animation */
+        .register-btn.loading {
+            background: #cbd5e0;
+            position: relative;
+            color: transparent;
+        }
+
+        .register-btn.loading::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            top: 50%;
+            left: 50%;
+            margin-left: -10px;
+            margin-top: -10px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="register-container">
+        <div class="brand-section">
+            <div class="logo-container">
+                <img src="/images/logo/logo.jpg" alt="LearnRoom Logo" class="learnroom-logo">
+                <h1 class="project-name">Learn<span class="green-text">Room</span></h1>
+            </div>
+            <h2 class="register-title">Create Your Account</h2>
+            <p class="register-subtitle">Join our education platform today</p>
+        </div>
+
+        <form action="/register" method="POST" id="registerForm">
+            <div class="form-group">
+                <input type="email" id="email" name="email" class="form-control" placeholder=" " required>
+                <label class="form-label" for="email">
+                    <i class="fas fa-envelope me-2"></i>Email Address
+                </label>
+                <div class="error-message" id="emailError"></div>
+            </div>
+
+            <div class="form-group">
+                <input type="password" id="password" name="password" class="form-control" placeholder=" " required minlength="6">
+                <label class="form-label" for="password">
+                    <i class="fas fa-lock me-2"></i>Password
+                </label>
+                <div class="error-message" id="passwordError"></div>
+            </div>
+
+            <div class="form-group">
+                <input type="password" id="confirm-password" name="confirmPassword" class="form-control" placeholder=" " required>
+                <label class="form-label" for="confirm-password">
+                    <i class="fas fa-lock me-2"></i>Confirm Password
+                </label>
+                <div class="error-message" id="confirmPasswordError"></div>
+            </div>
+
+            <div class="role-selection">
+                <label>Select Your Role *</label>
+                <div class="role-cards">
+                    <div class="role-card" data-role="student">
+                        <input type="radio" name="role" value="student" id="student" required>
+                        <i class="fas fa-user-graduate"></i>
+                        <p class="role-title">Student</p>
+                    </div>
+                    <div class="role-card" data-role="teacher">
+                        <input type="radio" name="role" value="teacher" id="teacher" required>
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <p class="role-title">Teacher</p>
+                    </div>
+                    <div class="role-card" data-role="admin">
+                        <input type="radio" name="role" value="admin" id="admin" required>
+                        <i class="fas fa-user-shield"></i>
+                        <p class="role-title">Admin</p>
+                    </div>
+                </div>
+                <div class="error-message" id="roleError"></div>
+            </div>
+
+            <button type="submit" class="register-btn" id="submitBtn">
+                <i class="fas fa-user-plus me-2"></i>
+                Create Account
+            </button>
+        </form>
+
+        <div class="login-link">
+            <p>Already have an account? <a href="/">Sign In Here</a></p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const registerForm = document.getElementById("registerForm");
+            const submitBtn = document.getElementById("submitBtn");
+            const roleCards = document.querySelectorAll(".role-card");
+            let selectedRole = null;
+
+            // Role selection functionality
+            roleCards.forEach(card => {
+                card.addEventListener("click", function() {
+                    // Remove selected class from all cards
+                    roleCards.forEach(c => c.classList.remove("selected"));
+                    
+                    // Add selected class to clicked card
+                    this.classList.add("selected");
+                    
+                    // Check the corresponding radio button
+                    const radio = this.querySelector('input[type="radio"]');
+                    radio.checked = true;
+                    selectedRole = radio.value;
+                    
+                    // Clear role error if any
+                    document.getElementById("roleError").style.display = 'none';
+                });
+            });
+
+            if (registerForm) {
+                registerForm.addEventListener("submit", function (e) {
+                    // Clear previous errors
+                    document.querySelectorAll('.error-message').forEach(el => {
+                        el.style.display = 'none';
+                        el.textContent = '';
+                    });
+
+                    const email = document.getElementById("email").value.trim();
+                    const password = document.getElementById("password").value.trim();
+                    const confirmPassword = document.getElementById("confirm-password").value.trim();
+                    const role = document.querySelector('input[name="role"]:checked')?.value;
+
+                    let hasError = false;
+
+                    // Validation
+                    if (!email) {
+                        showError('emailError', 'Email is required');
+                        hasError = true;
+                    } else if (!isValidEmail(email)) {
+                        showError('emailError', 'Please enter a valid email address');
+                        hasError = true;
+                    }
+
+                    if (!password) {
+                        showError('passwordError', 'Password is required');
+                        hasError = true;
+                    } else if (password.length < 6) {
+                        showError('passwordError', 'Password must be at least 6 characters long');
+                        hasError = true;
+                    }
+
+                    if (!confirmPassword) {
+                        showError('confirmPasswordError', 'Please confirm your password');
+                        hasError = true;
+                    } else if (password !== confirmPassword) {
+                        showError('confirmPasswordError', 'Passwords do not match');
+                        hasError = true;
+                    }
+
+                    if (!role) {
+                        showError('roleError', 'Please select a role');
+                        hasError = true;
+                    }
+
+                    if (hasError) {
+                        e.preventDefault();
+                        return;
+                    }
+
+                    // Show loading state
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Creating Account...';
+                    submitBtn.disabled = true;
+                    submitBtn.classList.add('loading');
+
+                    // Reset button after 10 seconds in case of server issues
+                    setTimeout(() => {
+                        submitBtn.innerHTML = '<i class="fas fa-user-plus me-2"></i>Create Account';
+                        submitBtn.disabled = false;
+                        submitBtn.classList.remove('loading');
+                    }, 10000);
+                });
+            }
+
+            function showError(elementId, message) {
+                const errorElement = document.getElementById(elementId);
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+            }
+
+            function isValidEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailRegex.test(email);
+            }
+
+            // Check for error/success messages in URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const error = urlParams.get('error');
+            const success = urlParams.get('success');
+
+            if (error) {
+                showAlert(decodeURIComponent(error), "error");
+                // Clean up URL
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+
+            if (success) {
+                showAlert(decodeURIComponent(success), "success");
+                // Clean up URL
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+
+            function showAlert(message, type) {
+                // Remove existing alerts
+                const existingAlerts = document.querySelectorAll(".alert");
+                existingAlerts.forEach((alert) => alert.remove());
+
+                const alertDiv = document.createElement("div");
+                alertDiv.className = `alert alert-${type}`;
+                alertDiv.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    padding: 15px 20px;
+                    border-radius: 12px;
+                    color: white;
+                    font-weight: 500;
+                    z-index: 9999;
+                    min-width: 300px;
+                    max-width: 400px;
+                    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+                    border: none;
+                    background: ${
+                        type === "success"
+                            ? "linear-gradient(145deg, #10b981, #059669)"
+                            : "linear-gradient(145deg, #ef4444, #dc2626)"
+                    };
+                    animation: slideIn 0.3s ease-out;
+                `;
+
+                // Add close button
+                alertDiv.innerHTML = `
+                    ${message}
+                    <button onclick="this.parentElement.remove()" style="background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer; position: absolute; top: 5px; right: 10px;">&times;</button>
+                `;
+
+                document.body.appendChild(alertDiv);
+
+                // Auto-remove after 5 seconds
+                setTimeout(() => {
+                    if (alertDiv) alertDiv.remove();
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+
+</html>

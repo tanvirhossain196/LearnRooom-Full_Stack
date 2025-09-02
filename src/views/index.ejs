@@ -1,0 +1,117 @@
+<!-- index.ejs -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education Management System</title>
+    <link rel="icon" type="image/png" href="/images/logo/chatlogo1.jpg">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/CSS/style.css">
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="brand-section">
+            <div class="logo-container d-flex align-items-center justify-content-center mb-4">
+                <img src="/images/logo/logo.jpg" alt="LearnRoom Logo" class="img-fluid learnroom-logo">
+                <h1 class="project-name ms-0">Learn<span class="green-text">Room</span></h1>
+            </div>
+        </div>
+
+        <form action="/login" method="POST" id="loginForm">
+            <div class="form-group">
+                <input type="email" name="email" class="form-control" id="email" placeholder="Email Address" required>
+                <label class="form-label" for="email"><i class="fas fa-envelope me-2"></i>Email Address</label>
+            </div>
+
+            <div class="form-group">
+                <input type="password" name="password" class="form-control" id="password" placeholder="Password"
+                    required>
+                <label class="form-label" for="password"><i class="fas fa-lock me-2"></i>Password</label>
+            </div>
+
+            <button type="submit" class="btn login-btn">
+                <i class="fas fa-sign-in-alt me-2"></i>
+                Sign In
+            </button>
+        </form>
+
+        <!-- New Registration Button -->
+        <div class="text-center mt-3">
+            <p>Don't have an account? <a href="/register" class="register-link">Register Here</a></p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Updated script to handle login feedback
+        document.addEventListener("DOMContentLoaded", function () {
+            // Check for error/success messages in URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const error = urlParams.get('error');
+            const success = urlParams.get('success');
+
+            if (error) {
+                showAlert(decodeURIComponent(error), "error");
+                // Clean up URL
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+
+            if (success) {
+                showAlert(decodeURIComponent(success), "success");
+                // Clean up URL
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+
+            function showAlert(message, type) {
+                // Remove existing alerts
+                const existingAlerts = document.querySelectorAll(".alert");
+                existingAlerts.forEach((alert) => alert.remove());
+
+                const alertDiv = document.createElement("div");
+                alertDiv.className = `alert alert-${type}`;
+                alertDiv.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    padding: 15px 20px;
+                    border-radius: 12px;
+                    color: white;
+                    font-weight: 500;
+                    z-index: 9999;
+                    min-width: 300px;
+                    max-width: 400px;
+                    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+                    border: none;
+                    background: ${type === "success"
+                        ? "linear-gradient(145deg, #10b981, #059669)"
+                        : "linear-gradient(145deg, #ef4444, #dc2626)"
+                    };
+                    animation: slideIn 0.3s ease-out;
+                `;
+
+                // Add close button
+                alertDiv.innerHTML = `
+                    ${message}
+                    <button onclick="this.parentElement.remove()" style="background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer; position: absolute; top: 5px; right: 10px;">&times;</button>
+                `;
+
+                document.body.appendChild(alertDiv);
+
+                // Auto-remove after 5 seconds
+                setTimeout(() => {
+                    if (alertDiv) alertDiv.remove();
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+
+</html>
